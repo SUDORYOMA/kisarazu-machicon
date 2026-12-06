@@ -2,14 +2,29 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import AutoImport from "unplugin-auto-import/vite";
+import { pastTotals } from "./src/mocks/events";
 
 const base = process.env.BASE_PATH || "/";
+
+/**
+ * index.html の %COUPLES% を、過去イベントの実績（src/mocks/events.ts）から出した
+ * カップル成立数に差し替える。meta description と OGP を手書きで更新し忘れないようにするため。
+ */
+function coupleCountHtml() {
+  return {
+    name: "couple-count-html",
+    transformIndexHtml(html: string) {
+      return html.replaceAll("%COUPLES%", String(pastTotals.couples));
+    },
+  };
+}
 // https://vite.dev/config/
 export default defineConfig({
   define: {
     __BASE_PATH__: JSON.stringify(base),
   },
   plugins: [
+    coupleCountHtml(),
     react(),
     AutoImport({
       imports: [

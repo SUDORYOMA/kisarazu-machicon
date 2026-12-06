@@ -1,8 +1,11 @@
+import { pastTotals } from "@/mocks/events";
+
 export const SITE_URL = "https://kazusacon.com";
 
 const DEFAULT_TITLE = "木更津街コン｜木更津で自然な出会い・恋活イベント定期開催";
+// カップル数は過去イベントの実績（src/mocks/events.ts）から出す。手書きしない
 const DEFAULT_DESCRIPTION =
-  "木更津で定期開催の街コン。累計カップル10組誕生。1人参加多数・スタッフサポートで初めての方も安心。マッチングアプリに疲れた方、地元で自然な出会いを求める社会人に選ばれています。";
+  `木更津で定期開催の街コン。累計カップル${pastTotals.couples}組誕生。1人参加多数・スタッフサポートで初めての方も安心。マッチングアプリに疲れた方、地元で自然な出会いを求める社会人に選ばれています。`;
 
 interface PageMeta {
   title: string;
