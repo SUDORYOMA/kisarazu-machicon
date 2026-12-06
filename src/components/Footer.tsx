@@ -98,14 +98,14 @@ export default function Footer({ onApply, onLine }: FooterProps) {
             </div>
           </div>
 
-          {/* お問合せ CTA */}
+          {/* 申込 CTA */}
           <div>
             <h4 className="font-bold text-base mb-4 text-white/90">
-              {LINE_DOWN ? "最新情報・お問合せ" : "最新情報をLINEで"}
+              {LINE_DOWN ? "ご参加のお申し込み" : "最新情報をLINEで"}
             </h4>
             <p className="text-white/60 text-base mb-4 leading-relaxed">
               {LINE_DOWN
-                ? "開催日程や空席情報は公式Instagramでお知らせします。ご相談はDM・メールでどうぞ。"
+                ? "フォームから1分でお申し込みいただけます。開催日程や空席情報は公式Instagramでもお知らせしています。"
                 : "空席情報やお得なキャンペーン情報をいち早くお届けします。"}
             </p>
             <button
