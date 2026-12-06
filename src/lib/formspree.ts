@@ -18,10 +18,23 @@ export async function submitToFormspree(
   form: HTMLFormElement,
   subject: string,
 ): Promise<boolean> {
-  const payload: Record<string, string> = { _subject: subject };
+  const fields: Record<string, string> = {};
   new FormData(form).forEach((value, key) => {
-    payload[key] = value.toString();
+    fields[key] = value.toString();
   });
+  return submitFieldsToFormspree(formKey, fields, subject);
+}
+
+/**
+ * 入力値そのものを Formspree へ送る。成功なら true。
+ * 確認画面をはさむフォームでは <form> が消えているので、こちらを使う。
+ */
+export async function submitFieldsToFormspree(
+  formKey: FormKey,
+  fields: Record<string, string>,
+  subject: string,
+): Promise<boolean> {
+  const payload: Record<string, string> = { _subject: subject, ...fields };
 
   const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORMS[formKey]}`, {
     method: "POST",
