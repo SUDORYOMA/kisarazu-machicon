@@ -3,6 +3,11 @@ export interface EventItem {
   date: string;
   /** 曜日。日程が決まっていない回（「12月某日」など）は省略する */
   dayOfWeek?: string;
+  /**
+   * 構造化データ（JSON-LD）用の開催日 YYYY-MM-DD。
+   * 日程が未定の回は省略する（Google に出す Event から除外される）
+   */
+  isoDate?: string;
   time: string;
   title: string;
   venue: string;
@@ -45,6 +50,7 @@ export const events: EventItem[] = [
     id: 3,
     date: "1月24日",
     dayOfWeek: "日",
+    isoDate: "2027-01-24",
     time: "13:00〜16:00",
     title: "木更津40人街コン",
     venue: "Y's Table",

@@ -13,6 +13,7 @@ import LineModal from "@/components/LineModal";
 import FixedCTA from "@/components/FixedCTA";
 import Footer from "@/components/Footer";
 import AlertBanner from "@/components/AlertBanner";
+import { events } from "@/mocks/events";
 
 // 本番サイトのURL（canonical / JSON-LD / OGP画像の解決に使う）
 const SITE_URL = "https://kazusacon.com";
@@ -76,88 +77,57 @@ export default function Home() {
             "description": "イベント開催日"
           }
         },
-        {
-          "@type": "Event",
-          "name": "木更津40人街コン（8月2日）",
-          "startDate": "2026-08-02T13:00:00+09:00",
-          "endDate": "2026-08-02T16:00:00+09:00",
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "location": {
-            "@type": "Place",
-            "name": "Y's Table",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "富士見1丁目12-32",
-              "addressLocality": "木更津市",
-              "addressRegion": "千葉県",
-              "addressCountry": "JP"
-            }
-          },
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "男性参加費",
-              "price": 12000,
-              "priceCurrency": "JPY",
-              "url": pageUrl
-            },
-            {
-              "@type": "Offer",
-              "name": "女性参加費",
-              "price": 2000,
-              "priceCurrency": "JPY",
-              "url": pageUrl
-            }
-          ],
-          "organizer": {
-            "@type": "Organization",
-            "name": "木更津街コン",
-            "url": pageUrl
-          },
-          "description": "20〜49歳対象の街コンイベント。Y's Tableにて開催。男性残り10名・女性残り12名。"
-        },
-        {
-          "@type": "Event",
-          "name": "木更津40人街コン（10月某日）",
-          "startDate": "2026-10-18T13:00:00+09:00",
-          "endDate": "2026-10-18T16:00:00+09:00",
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "location": {
-            "@type": "Place",
-            "name": "Y's Table",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "富士見1丁目12-32",
-              "addressLocality": "木更津市",
-              "addressRegion": "千葉県",
-              "addressCountry": "JP"
-            }
-          },
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "男性参加費",
-              "price": 12000,
-              "priceCurrency": "JPY",
-              "url": pageUrl
-            },
-            {
-              "@type": "Offer",
-              "name": "女性参加費",
-              "price": 2000,
-              "priceCurrency": "JPY",
-              "url": pageUrl
-            }
-          ],
-          "organizer": {
-            "@type": "Organization",
-            "name": "木更津街コン",
-            "url": pageUrl
-          },
-          "description": "20〜49歳対象の街コンイベント。Y's Tableにて開催。男女各20名ずつ募集中。"
-        },
+        // 開催予定（src/mocks/events.ts）から Event を自動生成する。
+        // 日程が未定の回（isoDate なし）は、日付を書けないので構造化データに出さない
+        ...events
+          .filter((ev) => ev.isoDate)
+          .map((ev) => {
+            const [opens, closes] = ev.time.split("〜");
+            // 「木更津市富士見1丁目12-32」→ 市までと、それ以降に分ける
+            const addr = ev.address.match(/^(.+?市)(.*)$/);
+            const yen = (v: string) => Number(v.replace(/[^0-9]/g, ""));
+            return {
+              "@type": "Event",
+              "name": `${ev.title}（${ev.date}）`,
+              "startDate": `${ev.isoDate}T${opens}:00+09:00`,
+              "endDate": `${ev.isoDate}T${closes}:00+09:00`,
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "eventStatus": "https://schema.org/EventScheduled",
+              "location": {
+                "@type": "Place",
+                "name": ev.venue,
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": addr ? addr[2] : ev.address,
+                  "addressLocality": addr ? addr[1] : "木更津市",
+                  "addressRegion": "千葉県",
+                  "addressCountry": "JP"
+                }
+              },
+              "offers": [
+                {
+                  "@type": "Offer",
+                  "name": "男性参加費",
+                  "price": yen(ev.maleFee),
+                  "priceCurrency": "JPY",
+                  "url": pageUrl
+                },
+                {
+                  "@type": "Offer",
+                  "name": "女性参加費",
+                  "price": yen(ev.femaleFee),
+                  "priceCurrency": "JPY",
+                  "url": pageUrl
+                }
+              ],
+              "organizer": {
+                "@type": "Organization",
+                "name": "木更津街コン",
+                "url": pageUrl
+              },
+              "description": `${ev.ageRange}対象の街コンイベント。${ev.venue}にて開催。ご応募後、抽選で参加者を決定します。`
+            };
+          }),
         {
           "@type": "FAQPage",
           "mainEntity": [

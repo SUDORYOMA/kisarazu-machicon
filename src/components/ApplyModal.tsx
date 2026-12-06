@@ -64,20 +64,28 @@ export default function ApplyModal({ open, defaultEventId, onClose }: ApplyModal
               <div className="w-16 h-16 flex items-center justify-center bg-rose-100 rounded-full mx-auto mb-4">
                 <i className="ri-check-line text-rose-600 text-3xl" />
               </div>
-              <h3 className="text-xl font-black text-gray-900 mb-2">お申し込みを受け付けました</h3>
+              <h3 className="text-xl font-black text-gray-900 mb-2">ご応募ありがとうございます</h3>
               <p className="text-gray-600 text-base mb-6 leading-relaxed">
-                {LINE_DOWN ? (
+                こちらで<strong className="text-gray-900">抽選へのお申し込みが完了</strong>しました。
+                開催<strong className="text-gray-900">2週間前</strong>に、抽選結果と当日の詳細を
+                {LINE_DOWN ? "ご入力のメールアドレスへ" : "LINEで"}ご連絡いたします。
+                それまでに確認事項がある場合は、運営よりご連絡させていただきます。
+                {LINE_DOWN && (
                   <>
-                    <strong className="text-gray-900">2営業日以内</strong>に、ご入力のメールアドレスへ
-                    参加確定のご連絡と当日の詳細をお送りします。
                     <br />
                     <span className="text-sm">
                       迷惑メールフォルダに入ることがあるため、届かない場合は
                       公式InstagramのDMからお気軽にご確認ください。
                     </span>
                   </>
-                ) : (
-                  "当日の詳細はLINEでお送りします。LINEの友だち追加が完了していない場合は下記よりお願いします。"
+                )}
+                {!LINE_DOWN && (
+                  <>
+                    <br />
+                    <span className="text-sm">
+                      LINEの友だち追加が完了していない場合は、下記よりお願いします。
+                    </span>
+                  </>
                 )}
               </p>
               {!LINE_DOWN && (
@@ -238,13 +246,13 @@ export default function ApplyModal({ open, defaultEventId, onClose }: ApplyModal
                 disabled={submitting}
                 className="whitespace-nowrap w-full bg-rose-600 text-white font-bold py-4 rounded-xl hover:bg-rose-600 transition-colors cursor-pointer disabled:opacity-60"
               >
-                {submitting ? "送信中..." : "申し込む"}
+                {submitting ? "送信中..." : "抽選に申し込む"}
               </button>
 
               <p className="text-center text-sm text-gray-500">
-                {LINE_DOWN
-                  ? "2営業日以内に、ご入力のメールアドレスへ参加確定のご連絡をお送りします"
-                  : "申し込み後、LINEの友だち追加画面に移動します"}
+                抽選へのお申し込みです。開催2週間前に、
+                {LINE_DOWN ? "ご入力のメールアドレスへ" : "LINEで"}抽選結果をご連絡します
+                {!LINE_DOWN && "（申し込み後、LINEの友だち追加画面に移動します）"}
               </p>
             </form>
           )}
