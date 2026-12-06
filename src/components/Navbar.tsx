@@ -1,7 +1,7 @@
 import logo from "@/assets/logo.png";
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { CTA_APPLY } from "@/lib/alert";
+import { CTA_APPLY, CTA_CONSULT } from "@/lib/alert";
 
 interface NavbarProps {
   onApply: () => void;
@@ -79,8 +79,8 @@ export default function Navbar({ onApply, onLine, onScrollToEvents, solid = fals
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3">
           <button
-            onClick={onLine}
-            className="whitespace-nowrap bg-rose-600 text-white text-base font-bold px-5 py-2 rounded-full hover:bg-rose-600 transition-colors cursor-pointer"
+            onClick={onApply}
+            className="whitespace-nowrap bg-rose-600 text-white text-base font-bold px-5 py-2 rounded-full hover:bg-rose-700 transition-colors cursor-pointer"
           >
             {CTA_APPLY}
           </button>
@@ -118,10 +118,16 @@ export default function Navbar({ onApply, onLine, onScrollToEvents, solid = fals
           </Link>
           <div className="flex gap-3 pt-2">
             <button
-              onClick={() => { onLine(); setMenuOpen(false); }}
+              onClick={() => { onApply(); setMenuOpen(false); }}
               className="whitespace-nowrap flex-1 bg-rose-600 text-white text-base font-bold py-3 rounded-xl cursor-pointer"
             >
               {CTA_APPLY}
+            </button>
+            <button
+              onClick={() => { onLine(); setMenuOpen(false); }}
+              className="whitespace-nowrap flex-1 bg-white border-2 border-gray-900 text-gray-900 text-base font-bold py-3 rounded-xl cursor-pointer"
+            >
+              {CTA_CONSULT}
             </button>
           </div>
         </div>

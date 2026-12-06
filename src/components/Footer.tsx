@@ -1,6 +1,6 @@
 import logo from "@/assets/logo.png";
 import { Link } from "react-router-dom";
-import { LINE_DOWN, CTA_APPLY, CTA_ICON, CTA_BG } from "@/lib/alert";
+import { LINE_DOWN, CTA_APPLY, CTA_APPLY_ICON, CTA_APPLY_BG } from "@/lib/alert";
 import LineLink from "@/components/LineLink";
 interface FooterProps {
   onApply: () => void;
@@ -109,10 +109,10 @@ export default function Footer({ onApply, onLine }: FooterProps) {
                 : "空席情報やお得なキャンペーン情報をいち早くお届けします。"}
             </p>
             <button
-              onClick={onLine}
-              className={`whitespace-nowrap w-full flex items-center justify-center gap-2 ${CTA_BG} text-white font-bold py-3 rounded-full transition-colors cursor-pointer text-base`}
+              onClick={onApply}
+              className={`whitespace-nowrap w-full flex items-center justify-center gap-2 ${CTA_APPLY_BG} text-white font-bold py-3 rounded-full transition-colors cursor-pointer text-base`}
             >
-              <i className={CTA_ICON} />
+              <i className={CTA_APPLY_ICON} />
               {CTA_APPLY}
             </button>
           </div>

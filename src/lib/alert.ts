@@ -18,15 +18,26 @@ export const EMAIL = "info@kazusacon.com";
  */
 export const LINE_DOWN = true;
 
-/** 主要CTAのラベル（申し込み・問い合わせ） */
-export const CTA_APPLY = LINE_DOWN ? "お問合せ" : "公式LINEから申し込む";
-/** 相談・空席確認のラベル */
+/**
+ * 申込CTAのラベル。LINE障害中はサイト内の申込フォーム（ApplyModal）を開く。
+ * 「お問合せ」だと申し込みたい人が押せる場所が無くなるため、申込と相談は必ず別ラベルにする。
+ */
+export const CTA_APPLY = LINE_DOWN ? "イベントに申し込む" : "公式LINEから申し込む";
+/** 相談・空席確認のラベル（問い合わせモーダルを開く） */
 export const CTA_CONSULT = LINE_DOWN ? "空席確認・ご相談" : "LINEで空席確認";
-/** 狭い場所で使う短いラベル */
-export const CTA_SHORT = LINE_DOWN ? "お問合せ" : "LINE確認";
-/** CTAのアイコン（Remix Icon） */
+/** 画面下の固定バーなど、幅が狭い場所の相談ラベル */
+export const CTA_CONSULT_SHORT = LINE_DOWN ? "ご相談" : "空席確認";
+/** イベントカードの申込ラベル。押した回が最初から選ばれた状態でフォームが開く */
+export const CTA_SHORT = LINE_DOWN ? "このイベントに申し込む" : "LINE確認";
+/** 申込CTAのアイコン（Remix Icon） */
+export const CTA_APPLY_ICON = LINE_DOWN ? "ri-edit-box-line" : "ri-chat-smile-2-line";
+/** 相談CTAのアイコン（Remix Icon） */
 export const CTA_ICON = LINE_DOWN ? "ri-instagram-line" : "ri-chat-smile-2-line";
-/** 緑（LINE色）のCTAに当てる背景クラス。障害中は黒にする */
+/** 申込CTAの背景。障害中も主要動線なので目立つ色を保つ */
+export const CTA_APPLY_BG = LINE_DOWN
+  ? "bg-rose-600 hover:bg-rose-700"
+  : "bg-[#06C755] hover:bg-[#05b34c]";
+/** 相談CTAの背景。障害中は申込と区別するため黒にする */
 export const CTA_BG = LINE_DOWN
   ? "bg-gray-900 hover:bg-gray-700"
   : "bg-[#06C755] hover:bg-[#05b34c]";

@@ -64,11 +64,21 @@ export default function ApplyModal({ open, defaultEventId, onClose }: ApplyModal
               <div className="w-16 h-16 flex items-center justify-center bg-rose-100 rounded-full mx-auto mb-4">
                 <i className="ri-check-line text-rose-600 text-3xl" />
               </div>
-              <h3 className="text-xl font-black text-gray-900 mb-2">申し込みありがとうございます！</h3>
+              <h3 className="text-xl font-black text-gray-900 mb-2">お申し込みを受け付けました</h3>
               <p className="text-gray-600 text-base mb-6 leading-relaxed">
-                {LINE_DOWN
-                  ? "当日の詳細は、メールまたはInstagramのDMでご連絡いたします。"
-                  : "当日の詳細はLINEでお送りします。LINEの友だち追加が完了していない場合は下記よりお願いします。"}
+                {LINE_DOWN ? (
+                  <>
+                    <strong className="text-gray-900">2営業日以内</strong>に、ご入力のメールアドレスへ
+                    参加確定のご連絡と当日の詳細をお送りします。
+                    <br />
+                    <span className="text-sm">
+                      迷惑メールフォルダに入ることがあるため、届かない場合は
+                      公式InstagramのDMからお気軽にご確認ください。
+                    </span>
+                  </>
+                ) : (
+                  "当日の詳細はLINEでお送りします。LINEの友だち追加が完了していない場合は下記よりお願いします。"
+                )}
               </p>
               {!LINE_DOWN && (
                 <LineLink className="whitespace-nowrap inline-flex items-center gap-2 bg-[#06C755] text-white font-bold px-8 py-3.5 rounded-full hover:bg-[#05b34c] transition-colors cursor-pointer">
@@ -97,7 +107,8 @@ export default function ApplyModal({ open, defaultEventId, onClose }: ApplyModal
                   <option value="">選択してください</option>
                   {events.map((ev) => (
                     <option key={ev.id} value={ev.id.toString()}>
-                      {ev.date}({ev.dayOfWeek}) {ev.title}
+                      {/* 日程調整中の回は曜日が無いので、空カッコを出さない */}
+                      {ev.date}{ev.dayOfWeek ? `(${ev.dayOfWeek})` : ""} {ev.title}
                       {ev.maleSeats === 0 && ev.femaleSeats === 0 ? " ※満席" : ""}
                     </option>
                   ))}
@@ -232,7 +243,7 @@ export default function ApplyModal({ open, defaultEventId, onClose }: ApplyModal
 
               <p className="text-center text-sm text-gray-500">
                 {LINE_DOWN
-                  ? "お申し込み後、メールまたはInstagramのDMでご連絡いたします"
+                  ? "2営業日以内に、ご入力のメールアドレスへ参加確定のご連絡をお送りします"
                   : "申し込み後、LINEの友だち追加画面に移動します"}
               </p>
             </form>

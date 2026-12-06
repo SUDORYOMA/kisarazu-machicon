@@ -1,14 +1,16 @@
 import heroImg from "@/assets/hero.jpg";
 import { useEffect, useState } from "react";
-import { CTA_APPLY, CTA_CONSULT, CTA_ICON, CTA_BG } from "@/lib/alert";
+import { CTA_APPLY, CTA_CONSULT, CTA_ICON, CTA_BG, CTA_APPLY_ICON, CTA_APPLY_BG } from "@/lib/alert";
 import { pastTotals } from "@/mocks/events";
 
 interface HeroSectionProps {
+  /** 申込フォームを開く */
+  onApply: () => void;
   onLine: () => void;
   onScrollToEvents: () => void;
 }
 
-export default function HeroSection({ onLine, onScrollToEvents }: HeroSectionProps) {
+export default function HeroSection({ onApply, onLine, onScrollToEvents }: HeroSectionProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -78,10 +80,10 @@ export default function HeroSection({ onLine, onScrollToEvents }: HeroSectionPro
               募集中イベントを見る
             </button>
             <button
-              onClick={onLine}
-              className={`whitespace-nowrap flex items-center justify-center gap-2 ${CTA_BG} text-white font-bold px-6 py-3.5 rounded-full transition-colors cursor-pointer text-base`}
+              onClick={onApply}
+              className={`whitespace-nowrap flex items-center justify-center gap-2 ${CTA_APPLY_BG} text-white font-bold px-6 py-3.5 rounded-full transition-colors cursor-pointer text-base`}
             >
-              <i className={CTA_ICON} />
+              <i className={CTA_APPLY_ICON} />
               {CTA_APPLY}
             </button>
             <button

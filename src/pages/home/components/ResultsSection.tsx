@@ -1,11 +1,12 @@
-import { CTA_APPLY, CTA_ICON, CTA_BG } from "@/lib/alert";
+import { CTA_APPLY, CTA_APPLY_ICON, CTA_APPLY_BG } from "@/lib/alert";
 import { pastTotals } from "@/mocks/events";
 
 interface ResultsSectionProps {
-  onLine: () => void;
+  /** 申込フォームを開く */
+  onApply: () => void;
 }
 
-export default function ResultsSection({ onLine }: ResultsSectionProps) {
+export default function ResultsSection({ onApply }: ResultsSectionProps) {
   return (
     <section className="py-20 bg-gray-900 text-white relative overflow-hidden">
       {/* Decorative circle */}
@@ -49,10 +50,10 @@ export default function ResultsSection({ onLine }: ResultsSectionProps) {
         {/* CTA */}
         <div className="text-center">
           <button
-            onClick={onLine}
-            className={`whitespace-nowrap inline-flex items-center gap-2 ${CTA_BG} text-white font-bold px-10 py-4 rounded-full transition-colors cursor-pointer text-lg`}
+            onClick={onApply}
+            className={`whitespace-nowrap inline-flex items-center gap-2 ${CTA_APPLY_BG} text-white font-bold px-10 py-4 rounded-full transition-colors cursor-pointer text-lg`}
           >
-            <i className={CTA_ICON} />
+            <i className={CTA_APPLY_ICON} />
             {CTA_APPLY}
           </button>
         </div>

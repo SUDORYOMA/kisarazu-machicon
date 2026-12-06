@@ -228,6 +228,7 @@ export default function Home() {
 
       {/* ① ファーストビュー */}
       <HeroSection
+        onApply={() => openApply()}
         onLine={() => setLineOpen(true)}
         onScrollToEvents={scrollToEvents}
       />
@@ -238,7 +239,7 @@ export default function Home() {
       {/* ② イベント一覧 */}
       <div ref={eventsRef}>
         <EventsSection
-          onLine={() => setLineOpen(true)}
+          onApply={(eventId) => openApply(eventId)}
         />
       </div>
 
@@ -250,7 +251,7 @@ export default function Home() {
 
       {/* ④ 実績 */}
       <div id="results">
-        <ResultsSection onLine={() => setLineOpen(true)} />
+        <ResultsSection onApply={() => openApply()} />
       </div>
 
       {/* ⑤ 共感 */}
@@ -273,6 +274,7 @@ export default function Home() {
 
       {/* Fixed CTA */}
       <FixedCTA
+        onApply={() => openApply()}
         onLine={() => setLineOpen(true)}
       />
 

@@ -2,13 +2,14 @@ import { useState } from "react";
 import { events, pastEvents, pastTotals } from "@/mocks/events";
 import IdCheckNotice from "@/components/IdCheckNotice";
 import SponsorsSection from "@/components/SponsorsSection";
-import { INSTAGRAM_URL, CTA_SHORT, CTA_ICON, CTA_BG } from "@/lib/alert";
+import { INSTAGRAM_URL, CTA_SHORT, CTA_APPLY_ICON, CTA_APPLY_BG } from "@/lib/alert";
 
 interface EventsSectionProps {
-  onLine: () => void;
+  /** 申込フォームを開く。押したイベントを最初から選んだ状態にする */
+  onApply: (eventId: number) => void;
 }
 
-export default function EventsSection({ onLine }: EventsSectionProps) {
+export default function EventsSection({ onApply }: EventsSectionProps) {
   const [openMapId, setOpenMapId] = useState<number | null>(null);
 
   return (
@@ -187,10 +188,10 @@ export default function EventsSection({ onLine }: EventsSectionProps) {
 
                   {/* CTA */}
                   <button
-                    onClick={onLine}
-                    className={`whitespace-nowrap w-full flex items-center justify-center gap-2 ${CTA_BG} text-white text-base font-bold py-3 rounded-xl transition-colors cursor-pointer`}
+                    onClick={() => onApply(event.id)}
+                    className={`whitespace-nowrap w-full flex items-center justify-center gap-2 ${CTA_APPLY_BG} text-white text-base font-bold py-3 rounded-xl transition-colors cursor-pointer`}
                   >
-                    <i className={CTA_ICON} />
+                    <i className={CTA_APPLY_ICON} />
                     {CTA_SHORT}
                   </button>
                   </>
