@@ -7,47 +7,51 @@ interface ResultsSectionProps {
 }
 
 export default function ResultsSection({ onApply }: ResultsSectionProps) {
+  const stats = [
+    { label: "開催回数", value: pastTotals.count, unit: "回" },
+    { label: "累計参加者", value: pastTotals.participants, unit: "名" },
+    { label: "累計カップル", value: pastTotals.couples, unit: "組" },
+    { label: "1人参加率", value: 70, unit: "%以上" },
+  ];
+
   return (
-    <section className="py-20 bg-gray-900 text-white relative overflow-hidden">
-      {/* Decorative circle */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-white/5 pointer-events-none" />
+    <section className="py-20 md:py-28 bg-ink text-white relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(60%_50%_at_50%_0%,rgba(255,255,255,.07),transparent_70%)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        {/* Stats */}
-        <div className="text-center mb-16">
-          <p className="text-rose-500 font-semibold text-base mb-2 tracking-widest uppercase">Results</p>
-          <h2 className="text-3xl md:text-4xl font-black mb-10" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+        <div className="text-center mb-12 md:mb-16">
+          <p className="inline-flex items-center gap-3 mb-4 text-[11px] md:text-xs font-bold tracking-[0.22em] text-rose-400">
+            <span className="w-6 h-px bg-rose-400/60" />
+            これまでの実績
+            <span className="w-6 h-px bg-rose-400/60" />
+          </p>
+          <h2 className="font-serif font-black tracking-tight text-white text-[26px] md:text-[40px] leading-[1.5]">
             実際に出会いは生まれています
           </h2>
-
-          <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
-            <div className="text-center">
-              <p className="text-white/60 text-base mb-1">開催回数</p>
-              <p className="text-8xl md:text-9xl font-black text-white leading-none">{pastTotals.count}</p>
-              <p className="text-rose-500 text-2xl font-black mt-1">回開催</p>
-            </div>
-            <div className="w-px h-24 bg-white/20 hidden md:block" />
-            <div className="text-center">
-              <p className="text-white/60 text-base mb-1">累計参加者</p>
-              <p className="text-8xl md:text-9xl font-black text-white leading-none">{pastTotals.participants}</p>
-              <p className="text-rose-500 text-2xl font-black mt-1">名参加</p>
-            </div>
-            <div className="w-px h-24 bg-white/20 hidden md:block" />
-            <div className="text-center">
-              <p className="text-white/60 text-base mb-1">累計カップル</p>
-              <p className="text-8xl md:text-9xl font-black text-white leading-none">{pastTotals.couples}</p>
-              <p className="text-rose-500 text-2xl font-black mt-1">組誕生</p>
-            </div>
-            <div className="w-px h-24 bg-white/20 hidden md:block" />
-            <div className="text-center">
-              <p className="text-white/60 text-base mb-1">1人参加率</p>
-              <p className="text-8xl md:text-9xl font-black text-white leading-none">70</p>
-              <p className="text-rose-500 text-2xl font-black mt-1">%以上</p>
-            </div>
-          </div>
         </div>
 
-        {/* CTA */}
+        {/* もとは数字が 8xl〜9xl で、スマホだと4つ縦に並んで画面4つ分あった。
+            2列にして、単位は数字の横に小さく置く */}
+        <div className="grid grid-cols-2 md:grid-cols-4 border-t border-white/15 mb-14 md:mb-16">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="py-8 md:py-10 px-2 text-center border-b border-white/15 md:border-b-0
+                         [&:nth-child(odd)]:border-r [&:nth-child(odd)]:border-white/15
+                         md:[&:nth-child(odd)]:border-r-0
+                         md:border-r md:last:border-r-0 md:border-white/15"
+            >
+              <p className="text-white/55 text-[13px] md:text-sm mb-3 tracking-wide">{s.label}</p>
+              <p className="flex items-baseline justify-center gap-1.5">
+                <span className="font-serif font-black leading-none text-[52px] md:text-[64px]">
+                  {s.value}
+                </span>
+                <span className="text-rose-400 text-base md:text-lg font-bold">{s.unit}</span>
+              </p>
+            </div>
+          ))}
+        </div>
+
         <div className="text-center">
           <button
             onClick={onApply}

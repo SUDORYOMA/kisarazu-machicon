@@ -44,7 +44,7 @@ export default function BlogPost() {
             </div>
             <h1
               className="text-2xl md:text-4xl font-black text-gray-900 leading-tight"
-              style={{ fontFamily: "'Noto Serif JP', serif" }}
+
             >
               {post.title}
             </h1>
@@ -64,7 +64,7 @@ export default function BlogPost() {
 
           {/* CTA */}
           <div className="mt-14 bg-rose-50 border border-rose-100 rounded-2xl p-6 md:p-8 text-center">
-            <p className="font-black text-gray-900 text-lg mb-2" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+            <p className="font-serif font-black text-gray-900 text-lg mb-2">
               {LINE_DOWN ? "参加のご相談・空席確認はこちら" : "参加のご相談・空席確認は公式LINEで"}
             </p>
             <p className="text-gray-600 text-base mb-5">1人参加の方も多数。初めての方もお気軽にどうぞ。</p>
@@ -109,7 +109,7 @@ export default function BlogPost() {
         <section className="py-14 md:py-20 border-t border-gray-100" style={{ backgroundColor: "#fafaf9" }}>
           <div className="max-w-7xl mx-auto px-6 md:px-12">
             <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">More</p>
-            <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-8" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+            <h2 className="font-serif text-2xl md:text-3xl font-black text-gray-900 mb-8">
               ほかの記事
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

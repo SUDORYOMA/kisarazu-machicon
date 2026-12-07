@@ -35,7 +35,7 @@ export default function Privacy() {
             <span className="text-gray-600">プライバシーポリシー</span>
           </nav>
           <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Privacy Policy</p>
-          <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+          <h1 className="font-serif text-3xl md:text-4xl font-black text-gray-900 mb-4">
             プライバシーポリシー
           </h1>
           <p className="text-gray-500 text-base leading-relaxed">

@@ -15,13 +15,13 @@ export default function EventsSection({ onApply }: EventsSectionProps) {
   return (
     <>
       {/* ===== 募集中イベント ===== */}
-      <section id="events" className="py-20 bg-white">
+      <section id="events" className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
               <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Events</p>
-              <h2 className="text-3xl md:text-4xl font-black text-gray-900" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+              <h2 className="font-serif text-3xl md:text-4xl font-black text-gray-900">
                 募集中のイベント
               </h2>
             </div>
@@ -233,11 +233,11 @@ export default function EventsSection({ onApply }: EventsSectionProps) {
       <SponsorsSection eventId={2} eventDate="10月18日" />
 
       {/* ===== 過去開催実績 ===== */}
-      <section id="past-events" className="py-20" style={{ backgroundColor: "#fafaf9" }}>
+      <section id="past-events" className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="mb-10">
             <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Track Record</p>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+            <h2 className="font-serif text-3xl md:text-4xl font-black text-gray-900">
               過去の開催実績
             </h2>
             <p className="text-gray-500 mt-3 text-base">これまでに開催したイベントの記録です。</p>

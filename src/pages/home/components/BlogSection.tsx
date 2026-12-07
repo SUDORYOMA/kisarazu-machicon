@@ -7,13 +7,13 @@ export default function BlogSection() {
   if (posts.length === 0) return null;
 
   return (
-    <section id="blog" className="py-20" style={{ backgroundColor: "#fafaf9" }}>
+    <section id="blog" className="py-20 md:py-28 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
           <div>
             <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Blog</p>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+            <h2 className="font-serif text-3xl md:text-4xl font-black text-gray-900">
               お知らせ・ブログ
             </h2>
             <p className="text-gray-500 mt-3 text-base">開催レポートや次回のご案内、初めての方向けの情報をお届けします。</p>

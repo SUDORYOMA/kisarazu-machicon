@@ -19,7 +19,7 @@ export default function IdCheckNotice() {
         <div className="text-center md:text-left">
           <p
             className="text-white font-black text-xl md:text-3xl leading-snug mb-3"
-            style={{ fontFamily: "'Noto Serif JP', serif" }}
+
           >
             ご来場の際、
             <span className="text-rose-500">公的身分証明書</span>

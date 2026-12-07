@@ -1,6 +1,37 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  /* 日本語の約物（、。「」）の余白を詰める。これだけで組版がかなり締まる */
+  html {
+    font-feature-settings: "palt" 1;
+  }
+  body {
+    @apply bg-white text-ink-soft;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+@layer components {
+  /* 節の見出し（SectionHead）と本文カードの共通の形。
+     色をカードごとに変えるのをやめ、差し色はローズ1色にそろえている */
+  .card {
+    @apply bg-white border border-stone-200/90 rounded-2xl shadow-card
+           transition-[transform,box-shadow] duration-300;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-lift;
+  }
+  .icon-chip {
+    @apply w-12 h-12 flex items-center justify-center rounded-xl bg-rose-50 text-rose-600 text-xl;
+  }
+  .head-jp {
+    @apply font-serif font-black text-ink tracking-tight;
+    line-height: 1.5;
+  }
+}
 /* ブログ記事本文（Markdown → HTML）の見た目。サイトのトーンに合わせる */
 @layer components {
   .prose-blog {
@@ -61,19 +92,3 @@
   }
 }
 
-/* スクロールステージ（JourneySection）。時刻の数字はレポスル・くるまっぷと同じ Dela Gothic One */
-.journey-time {
-  font-family: 'Dela Gothic One', 'Noto Sans JP', sans-serif;
-  letter-spacing: -0.02em;
-}
-/* 時刻が変わるたびにカードを入れ直す（key で再マウントされる） */
-.journey-card {
-  animation: journey-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes journey-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .journey-card { animation: none; }
-}

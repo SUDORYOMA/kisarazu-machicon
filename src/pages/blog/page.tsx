@@ -27,7 +27,7 @@ export default function BlogIndex() {
             <span className="text-gray-600">ブログ</span>
           </nav>
           <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Blog</p>
-          <h1 className="text-3xl md:text-4xl font-black text-gray-900 mb-4" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+          <h1 className="font-serif text-3xl md:text-4xl font-black text-gray-900 mb-4">
             お知らせ・ブログ
           </h1>
           <p className="text-gray-500 text-base md:text-base leading-relaxed max-w-2xl">

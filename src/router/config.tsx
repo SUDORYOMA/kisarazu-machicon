@@ -4,7 +4,6 @@ import Home from "../pages/home/page";
 import BlogIndex from "../pages/blog/page";
 import BlogPost from "../pages/blog/post";
 import Privacy from "../pages/privacy/page";
-import Preview from "../pages/preview/page";
 
 const routes: RouteObject[] = [
   {
@@ -22,10 +21,6 @@ const routes: RouteObject[] = [
   {
     path: "/privacy",
     element: <Privacy />,
-  },
-  {
-    path: "/preview",
-    element: <Preview />,
   },
   {
     path: "*",

@@ -59,7 +59,7 @@ export default function InstagramSection() {
   }, []);
 
   return (
-    <section id="instagram" className="py-20 bg-white">
+    <section id="instagram" className="py-20 md:py-28 bg-paper">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* Header */}
         <div className="text-center mb-10">
@@ -69,7 +69,7 @@ export default function InstagramSection() {
           </div>
           <h2
             className="text-3xl md:text-4xl font-black text-gray-900 mb-3"
-            style={{ fontFamily: "'Noto Serif JP', serif" }}
+
           >
             イベントの雰囲気
           </h2>

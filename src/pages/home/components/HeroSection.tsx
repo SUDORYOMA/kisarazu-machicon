@@ -25,7 +25,7 @@ export default function HeroSection({ onApply, onLine, onScrollToEvents }: HeroS
         <img
           src={heroImg}
           alt="木更津街コン"
-          className="w-full h-full object-cover object-top"
+          className="w-full h-full object-cover object-top scale-105"
         />
         {/* 写真の明るい部分でも白文字が読めるよう、黒を少し濃くしている（見出しのコントラスト比 3.41 → 4.68） */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/60 to-black/30" />
@@ -37,23 +37,23 @@ export default function HeroSection({ onApply, onLine, onScrollToEvents }: HeroS
           className={`max-w-xl transition-all duration-1000 ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
         >
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-rose-600/90 text-white text-base font-medium px-4 py-1.5 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 bg-rose-600 text-white text-sm font-bold tracking-wide px-4 py-1.5 rounded-full mb-6">
             <i className="ri-heart-fill text-sm" />
             累計カップル{pastTotals.couples}組誕生
           </div>
 
           {/* Main copy */}
-          <h1 className="text-5xl md:text-6xl font-black text-white leading-tight mb-4" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+          <h1 className="font-serif text-[38px] sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.3] mb-4">
             ここにしかない<br />出会い。
           </h1>
 
           {/* Sub copy */}
-          <p className="text-xl text-white/90 mb-6 font-medium">
+          <p className="text-lg sm:text-xl text-white/90 mb-7 font-medium">
             木更津で、自然に恋が始まる街コン
           </p>
 
           {/* Empathy box */}
-          <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-5 mb-8">
+          <div className="bg-white/[0.07] backdrop-blur-sm border border-white/20 rounded-2xl p-5 md:p-6 mb-8">
             <p className="text-white/80 text-base mb-3 font-medium">こんな気持ち、ありませんか？</p>
             <ul className="space-y-2">
               {[
@@ -74,7 +74,7 @@ export default function HeroSection({ onApply, onLine, onScrollToEvents }: HeroS
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
             <button
               onClick={onScrollToEvents}
-              className="whitespace-nowrap flex items-center justify-center gap-2 bg-white text-gray-900 font-bold px-6 py-3.5 rounded-full hover:bg-gray-100 transition-colors cursor-pointer text-base"
+              className="whitespace-nowrap flex items-center justify-center gap-2 bg-white text-ink font-bold px-6 py-3.5 rounded-full hover:bg-stone-100 transition-colors cursor-pointer text-base"
             >
               <i className="ri-calendar-event-line" />
               募集中イベントを見る
@@ -86,9 +86,10 @@ export default function HeroSection({ onApply, onLine, onScrollToEvents }: HeroS
               <i className={CTA_APPLY_ICON} />
               {CTA_APPLY}
             </button>
+            {/* スマホでは下の固定バーに同じ導線があるので出さない */}
             <button
               onClick={onLine}
-              className={`whitespace-nowrap flex items-center justify-center gap-2 ${CTA_BG} text-white font-bold px-6 py-3.5 rounded-full transition-colors cursor-pointer text-base`}
+              className={`whitespace-nowrap hidden sm:flex items-center justify-center gap-2 ${CTA_BG} text-white font-bold px-6 py-3.5 rounded-full transition-colors cursor-pointer text-base`}
             >
               <i className={CTA_ICON} />
               {CTA_CONSULT}
@@ -98,7 +99,7 @@ export default function HeroSection({ onApply, onLine, onScrollToEvents }: HeroS
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-white/60 animate-bounce">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1 text-white/60 animate-bounce">
         <span className="text-sm">スクロール</span>
         <i className="ri-arrow-down-line" />
       </div>

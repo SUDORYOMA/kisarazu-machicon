@@ -53,7 +53,7 @@ function SponsorName({ sponsor, large = false }: { sponsor: Sponsor; large?: boo
   return (
     <p
       className={`text-gray-900 font-black leading-snug ${large ? "text-2xl md:text-3xl mb-4" : "text-xl md:text-2xl mb-3"}`}
-      style={{ fontFamily: "'Noto Serif JP', serif" }}
+
     >
       {sponsor.name}
       <Honorific />
@@ -133,7 +133,7 @@ export default function SponsorsSection({ eventId, eventDate }: SponsorsSectionP
   if (!sponsors || sponsors.length === 0) return null;
 
   return (
-    <section id="sponsors" className="relative py-20 md:py-24 overflow-hidden" style={{ backgroundColor: "#fdf6f3" }}>
+    <section id="sponsors" className="relative py-20 md:py-28 overflow-hidden bg-paper">
       {/* 装飾 */}
       <div className="pointer-events-none absolute -top-32 -right-24 w-96 h-96 rounded-full bg-rose-100/50" />
       <div className="pointer-events-none absolute -bottom-40 -left-32 w-[28rem] h-[28rem] rounded-full bg-amber-100/40" />
@@ -147,7 +147,7 @@ export default function SponsorsSection({ eventId, eventDate }: SponsorsSectionP
           </div>
           <h2
             className="text-3xl md:text-5xl font-black text-gray-900 mb-4 leading-snug"
-            style={{ fontFamily: "'Noto Serif JP', serif" }}
+
           >
             {eventDate}開催
             <br className="md:hidden" />

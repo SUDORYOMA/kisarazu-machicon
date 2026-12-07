@@ -38,7 +38,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
           <div className={`w-full h-full bg-gradient-to-br ${tone} flex items-center justify-center p-6`}>
             <p
               className="text-gray-900 font-black text-lg leading-snug text-center line-clamp-3"
-              style={{ fontFamily: "'Noto Serif JP', serif" }}
+
             >
               {post.title}
             </p>
