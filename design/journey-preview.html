@@ -4,283 +4,281 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>当日の3時間</title>
-<meta name="claude:search" content="木更津街コンのトップページ試作。日曜13時から16時までのイベント当日の流れを、スクロールで進むひとつの画面として見せる。スクロールすると時刻が進み、空の色と太陽の高さと海の色が昼から夕方へ傾いていく。受付・着席・乾杯・席替え・フリータイム・カード記入・終了の7つの場面で、参加を迷う人が気にする点への答えを1行ずつ出す。東京湾ごしの富士山と中の島大橋のシルエットが背景。">
+<meta name="claude:search" content="木更津街コンのトップページ試作。日曜13時から16時までのイベント当日の流れを、スクロールで進む全画面の誌面として見せる。受付・着席・乾杯・席替え・フリータイム・カード記入・終了の7場面で、参加を迷う人が気にする点への答えを大きな明朝の見出しで出す。背景は時間とともに寒色から暖色へ沈む。雑誌の見開きのような、写真と大きな文字だけの構成。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;900&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: auto; }
+  :root {
+    --accent: #ff3b63;
+    --paper: #f4f1ec;
+  }
+  /* --fg は時間とともに変わる（16:00 は明るい画面＋黒い文字になる）。
+     body も参照するので :root に置く */
+  :root { --fg: #f4f1ec; --fg-on: #14110f; }
   body {
     margin: 0;
-    background: #0e1c2c;
-    color: #1f2937;
+    background: #14110f;
+    color: var(--fg, #f4f1ec);
     font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
     font-feature-settings: "palt";
     -webkit-font-smoothing: antialiased;
   }
   .serif { font-family: "Noto Serif JP", serif; }
 
-  /* ── 舞台 ───────────────────────────── */
   #wrap { position: relative; }
-  #stage {
-    position: sticky; top: 0;
-    height: 100svh; overflow: hidden;
+  #stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+
+  /* 背景。13:00 の寒い昼から 16:00 の暖かい夕方へ沈む */
+  #bg { position: absolute; inset: 0; }
+
+  /* 写真（ある場面だけ） */
+  #photos { position: absolute; inset: 0; }
+  #photos img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity .7s ease;
+    filter: saturate(.72) contrast(1.04);
   }
-  #sky  { position: absolute; inset: 0; }
-  #sun  {
-    position: absolute; border-radius: 999px;
-    width: clamp(56px, 10vw, 120px); height: clamp(56px, 10vw, 120px);
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle,
-      rgba(255,252,242,.98) 36%, rgba(255,230,176,.5) 60%, rgba(255,215,150,0) 72%);
-  }
-  #far  { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 52%; }
-  #sea  { position: absolute; left: 0; right: 0; top: 52%; bottom: 0; }
-  #beam {
-    position: absolute; top: 0; bottom: 0; width: 46%;
-    transform: translateX(-50%); pointer-events: none;
-    background: radial-gradient(58% 90% at 50% 0%,
-      rgba(255,247,226,.55), rgba(255,247,226,.14) 42%, rgba(255,247,226,0) 72%);
-  }
+  #photos img.on { opacity: .62; }
+
+  /* 文字を乗せるための影 */
   #scrim {
-    position: absolute; left: 0; right: 0; top: 0; height: 40%;
-    background: linear-gradient(to bottom, rgba(0,0,0,.30), rgba(0,0,0,0));
-    pointer-events: none;
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(10,8,7,.92) 0%, rgba(10,8,7,.72) 28%, rgba(10,8,7,.12) 62%, rgba(10,8,7,.30) 100%);
   }
 
-  /* ── 冒頭の見出し ───────────────────── */
-  #intro {
-    position: absolute; left: 50%; top: 9%; transform: translateX(-50%);
-    width: 100%; padding: 0 24px; text-align: center; color: #fff; z-index: 20;
-    transition: opacity .5s;
-  }
-  #intro .eyebrow { font-size: 12px; letter-spacing: .35em; opacity: .85; margin: 0 0 12px; }
-  #intro .lead {
-    margin: 0; font-size: 22px; font-weight: 900; line-height: 1.5;
-    text-shadow: 0 2px 14px rgba(0,0,0,.35);
-  }
-  #intro .scroll { margin: 20px 0 0; font-size: 12px; letter-spacing: .2em; opacity: .85; }
-
-  /* ── 時刻の目盛り（広い画面だけ） ────── */
+  /* 上の時間スクラバー */
   #rail {
-    position: absolute; left: 40px; top: 50%; transform: translateY(-50%);
-    display: none; flex-direction: column; gap: 20px; z-index: 20;
+    position: absolute; left: 0; right: 0; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 12px;
+    padding: 22px 24px 0;
+    font-size: 10px; letter-spacing: .18em; color: color-mix(in srgb, var(--fg) 60%, transparent);
   }
-  #rail .row { display: flex; align-items: center; gap: 12px; }
-  #rail .dot {
-    display: block; width: 8px; height: 8px; border-radius: 999px;
-    background: rgba(255,255,255,.55); transition: width .5s, background .5s;
+  #track { position: relative; flex: 1; height: 1px; background: color-mix(in srgb, var(--fg) 28%, transparent); }
+  #fill { position: absolute; left: 0; top: 0; height: 1px; background: var(--fg); }
+  #knob {
+    position: absolute; top: 50%; width: 7px; height: 7px; border-radius: 999px;
+    background: var(--accent); transform: translate(-50%, -50%);
   }
-  #rail .row.on .dot { width: 26px; background: #fff; }
-  #rail .t { font-size: 13px; letter-spacing: .08em; color: #fff; opacity: .55; transition: opacity .5s; }
-  #rail .row.on .t { opacity: 1; font-weight: 900; }
+  #track i {
+    position: absolute; top: -2px; width: 1px; height: 5px;
+    background: color-mix(in srgb, var(--fg) 40%, transparent);
+  }
 
-  /* ── 説明カード ─────────────────────── */
-  #cardwrap {
-    position: absolute; left: 0; right: 0; bottom: 0; z-index: 20;
-    padding: 12px; display: flex;
+  /* 仮の写真であることの断り */
+  #tempnote {
+    position: absolute; right: 20px; top: 56px; z-index: 10;
+    font-size: 10px; letter-spacing: .14em;
+    color: color-mix(in srgb, var(--fg) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--fg) 28%, transparent);
+    padding: 4px 8px; border-radius: 2px;
+    opacity: 0; transition: opacity .4s;
   }
-  #card {
-    width: 100%;
-    background: rgba(255,255,255,.95);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-radius: 24px; padding: 20px;
-    box-shadow: 0 25px 50px -12px rgba(0,0,0,.35);
-    animation: cardin .45s cubic-bezier(.22,1,.36,1) both;
-  }
-  @keyframes cardin { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { #card { animation: none; } }
+  #tempnote.on { opacity: 1; }
 
-  #card .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
-  #card .time {
-    font-family: "Dela Gothic One", "Noto Sans JP", sans-serif;
-    font-size: 40px; line-height: 1; letter-spacing: -.02em; color: #111827;
+  /* 本文のかたまり。写真の上に直に置く（カードにしない） */
+  /* 冒頭の見出しと各場面の本文は同じ位置で入れ替わる。#stop が高さを決め、#intro が上に重なる */
+  #blocks { position: absolute; left: 0; right: 0; bottom: 0; z-index: 10; }
+  .block { padding: 0 24px 40px; transition: opacity .45s ease; }
+  #stop { position: relative; }
+  #intro { position: absolute; left: 0; right: 0; bottom: 0; }
+  .block[style*="opacity: 0"] { pointer-events: none; }
+
+  #intro .kicker {
+    margin: 0 0 18px; font-size: 10px; letter-spacing: .34em;
+    color: var(--accent); font-weight: 700;
   }
-  #card .label { font-size: 13px; font-weight: 700; color: #e11d48; letter-spacing: .08em; }
-  #card h3 { margin: 0 0 8px; font-size: 20px; font-weight: 900; line-height: 1.4; color: #111827; }
-  #card .body { margin: 0 0 12px; font-size: 15px; line-height: 1.75; color: #4b5563; }
-  #card .note {
-    margin: 0; font-size: 15px; font-weight: 700; line-height: 1.75; color: #111827;
-    border-left: 4px solid #f43f5e; padding-left: 12px;
+  #intro .lead {
+    margin: 0; font-size: clamp(30px, 8.8vw, 58px); font-weight: 900;
+    line-height: 1.34; letter-spacing: -.01em;
   }
-  #card .cta {
-    display: none; width: 100%; margin-top: 20px; padding: 16px;
-    border: 0; border-radius: 12px; cursor: pointer;
-    background: #e11d48; color: #fff;
-    font-family: inherit; font-size: 16px; font-weight: 700;
+  #intro .hint {
+    margin: 26px 0 0; font-size: 11px; letter-spacing: .22em;
+    color: color-mix(in srgb, var(--fg) 62%, transparent);
   }
-  #card .cta:hover { background: #be123c; }
-  #card.last .cta { display: block; }
-  #card .ctanote { display: none; margin: 10px 0 0; font-size: 13px; color: #6b7280; text-align: center; }
-  #card.last.tapped .ctanote { display: block; }
+
+  #stop .meta { margin: 0 0 14px; display: flex; align-items: baseline; gap: 12px; }
+  #stop .clock {
+    font-family: "Dela Gothic One", sans-serif;
+    font-size: 28px; line-height: 1; letter-spacing: -.02em; color: var(--fg);
+  }
+  #stop .label {
+    font-size: 10px; letter-spacing: .22em; font-weight: 700; color: var(--accent);
+  }
+  #stop .lead {
+    margin: 0; font-size: clamp(29px, 8.4vw, 56px); font-weight: 900;
+    line-height: 1.34; letter-spacing: -.01em;
+  }
+  #stop .rule {
+    width: 38px; height: 2px; background: var(--accent);
+    border: 0; margin: 22px 0 16px;
+  }
+  #stop .body {
+    margin: 0 0 14px; font-size: 14.5px; line-height: 1.9;
+    color: color-mix(in srgb, var(--fg) 74%, transparent); max-width: 30rem;
+  }
+  #stop .note {
+    margin: 0; font-size: 15.5px; line-height: 1.75; font-weight: 700;
+    color: var(--fg); max-width: 30rem;
+  }
+  #stop .cta {
+    display: none; margin-top: 26px; padding: 15px 34px;
+    border: 0; border-radius: 999px; cursor: pointer;
+    background: var(--fg); color: var(--fg-on);
+    font-family: inherit; font-size: 15px; font-weight: 700; letter-spacing: .02em;
+  }
+  #stop.last .cta { display: inline-block; }
+  #stop .ctanote { display: none; margin: 12px 0 0; font-size: 12px; color: color-mix(in srgb, var(--fg) 60%, transparent); }
+  #stop.last.tapped .ctanote { display: block; }
 
   @media (min-width: 1024px) {
-    #rail { display: flex; }
-    #cardwrap { justify-content: flex-end; padding: 40px; }
-    #card { width: 27rem; padding: 28px; }
-    #card .time { font-size: 48px; }
-    #card h3 { font-size: 24px; }
-    #card .body, #card .note { font-size: 16px; }
-    #intro .lead { font-size: 36px; }
-    #intro .eyebrow { font-size: 14px; }
+    #rail { padding: 30px 64px 0; font-size: 11px; }
+    #tempnote { right: 64px; top: 74px; }
+    .block { padding: 0 64px 72px; } #blocks { max-width: 54rem; }
+    #stop .clock { font-size: 36px; }
+    #stop .body { font-size: 15.5px; }
+    #stop .note { font-size: 17px; }
   }
 
-  /* ── 下の説明 ───────────────────────── */
-  footer {
-    background: #fff; padding: 72px 24px 96px; text-align: center;
-  }
-  footer .tag { margin: 0 0 12px; font-size: 12px; letter-spacing: .3em; font-weight: 700; color: #e11d48; }
-  footer h2 { margin: 0 0 16px; font-size: 22px; font-weight: 900; color: #111827; line-height: 1.5; }
-  footer p { max-width: 34rem; margin: 0 auto; font-size: 15px; line-height: 1.9; color: #4b5563; }
+  footer { background: var(--paper); color: #44403c; padding: 76px 24px 100px; }
+  footer .inner { max-width: 34rem; margin: 0 auto; }
+  footer .tag { margin: 0 0 14px; font-size: 10px; letter-spacing: .3em; font-weight: 700; color: var(--accent); }
+  footer h2 { margin: 0 0 18px; font-size: 21px; font-weight: 900; color: #1c1917; line-height: 1.6; }
+  footer p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.95; }
+  footer ul { margin: 0; padding-left: 1.2em; font-size: 14.5px; line-height: 1.95; }
 </style>
 </head>
 <body>
 
 <section id="wrap">
   <div id="stage">
-    <div id="sky"></div>
-    <div id="sun"></div>
-
-    <!-- 富士山・対岸・中の島大橋。水平線に下端をそろえる -->
-    <svg id="far" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <path d="M140 420 L330 148 L520 420 Z" fill="var(--land)" opacity=".5"/>
-      <path d="M282 220 L330 148 L378 220 L352 212 L330 230 L306 212 Z" fill="#fff" opacity=".7"/>
-      <g fill="var(--land)" opacity=".42">
-        <rect x="0" y="404" width="1200" height="16"/>
-        <rect x="596" y="386" width="26" height="18"/>
-        <rect x="646" y="376" width="12" height="28"/>
-        <rect x="700" y="392" width="34" height="12"/>
-        <rect x="1050" y="382" width="16" height="22"/>
-        <rect x="1104" y="392" width="46" height="12"/>
-      </g>
-      <g stroke="var(--land)" fill="none" opacity=".9">
-        <path d="M790 420 Q965 250 1140 420" stroke-width="8"/>
-        <line x1="826" y1="344" x2="826" y2="420" stroke-width="4"/>
-        <line x1="862" y1="310" x2="862" y2="420" stroke-width="4"/>
-        <line x1="898" y1="288" x2="898" y2="420" stroke-width="4"/>
-        <line x1="934" y1="278" x2="934" y2="420" stroke-width="4"/>
-        <line x1="970" y1="278" x2="970" y2="420" stroke-width="4"/>
-        <line x1="1006" y1="288" x2="1006" y2="420" stroke-width="4"/>
-        <line x1="1042" y1="310" x2="1042" y2="420" stroke-width="4"/>
-        <line x1="1078" y1="344" x2="1078" y2="420" stroke-width="4"/>
-        <path d="M782 420 L1148 420" stroke-width="9"/>
-      </g>
-    </svg>
-
-    <div id="sea"><div id="beam"></div></div>
+    <div id="bg"></div>
+    <div id="photos">
+      <img id="ph-a" src="safety.jpg" alt="">
+      <img id="ph-b" src="hero.jpg" alt="">
+    </div>
     <div id="scrim"></div>
 
-    <div id="rail"></div>
-
-    <div id="intro">
-      <p class="eyebrow">KISARAZU, SUNDAY</p>
-      <p class="lead serif">日曜の13時から16時。<br>この3時間を、見てから決める。</p>
-      <p class="scroll">↓ スクロール</p>
+    <div id="rail">
+      <span>13:00</span>
+      <span id="track"><span id="fill"></span><span id="knob"></span></span>
+      <span>16:00</span>
     </div>
 
-    <div id="cardwrap">
-      <div id="card">
-        <div class="head">
-          <span class="time"></span>
-          <span class="label"></span>
-        </div>
-        <h3 class="serif"></h3>
+    <div id="tempnote">写真は仮</div>
+
+    <div id="blocks">
+      <div class="block" id="intro">
+        <p class="kicker">KISARAZU&nbsp;&nbsp;/&nbsp;&nbsp;SUNDAY&nbsp;13:00—16:00</p>
+        <p class="lead serif">日曜の昼、3時間。<br>来てから決めない。<br>見てから決める。</p>
+        <p class="hint">↓&nbsp;&nbsp;スクロール</p>
+      </div>
+
+      <div class="block" id="stop">
+        <p class="meta"><span class="clock"></span><span class="label"></span></p>
+        <h2 class="lead serif"></h2>
+        <hr class="rule">
         <p class="body"></p>
         <p class="note"></p>
-        <button class="cta" type="button">イベントに申し込む</button>
-        <p class="ctanote">試作ページです。本番ではここで申し込みフォームが開きます。</p>
+        <button class="cta" type="button">この3時間に申し込む</button>
+        <p class="ctanote">試作です。本番ではここで申し込みフォームが開きます。</p>
       </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <p class="tag">PREVIEW</p>
-  <h2 class="serif">ここから下は、いまのサイトのまま</h2>
-  <p>上のステージだけを試作しました。これをトップのいちばん上に置き、いまの「安心ポイント」「魅力」のカード群は、この3時間の中に溶かし込む想定です。</p>
+  <div class="inner">
+    <p class="tag">PREVIEW — 2回目の試作</p>
+    <h2 class="serif">白いカードと、手描きの富士山は捨てました</h2>
+    <p>写真の上に直接、大きな明朝で置く形に変えています。背景は 13:00 の寒い色から 16:00 の暖かい色へ沈みます。</p>
+    <p>ただし、いまサイトにある写真は2枚だけで、どちらも夜の暗い店内です。「日曜の昼の会」という一番の強みと食い違うので、ここが本番の見た目を決めます。欲しいのは次の写真です。</p>
+    <ul>
+      <li>昼の明るい会場の全景（窓からの自然光が入っているもの）</li>
+      <li>席についてテーブルで話している様子</li>
+      <li>スタッフが進行している様子</li>
+      <li>16時ごろ、外に出たときの明るさが分かる1枚</li>
+    </ul>
+  </div>
 </footer>
 
 <script>
 (function () {
   "use strict";
 
-  // 立ち寄り先。文言はサイトにすでに書いてある事実だけで作る（盛らない）
   var STOPS = [
-    { time: "13:00", label: "受付", title: "お名前を伝えるだけ。",
+    { time: "13:00", label: "受付", lead: "お名前を<br>伝えるだけ。",
       body: "受付でお名前と身分証を確認します。運転免許証・マイナンバーカード・パスポートのいずれかをお持ちください。そのままスタッフが席までご案内します。",
-      note: "入口で立ち尽くす時間はありません。",
-      sky: ["#5aa7d8", "#9fd0e8", "#dbeef5"], sea: "#2f6f96", land: "#8fb6cc", sun: [23, 17] },
-    { time: "13:10", label: "着席", title: "隣も、たぶん1人で来ています。",
+      note: "入口で立ち尽くす時間は、ありません。", photo: null },
+    { time: "13:10", label: "着席", lead: "隣も、たぶん<br>1人で来ています。",
       body: "参加者の約7割が1人参加です。少人数のテーブルに分かれて座ります。男女比が偏らないよう、事前に調整しています。",
-      note: "1人で来た人のほうが多数派です。",
-      sky: ["#59a3d4", "#a6cfe6", "#e2eff2"], sea: "#2f6b93", land: "#8bb1c8", sun: [32, 22] },
-    { time: "13:30", label: "乾杯・自己紹介", title: "何を話すかは、決まっています。",
+      note: "1人で来た人のほうが、多数派です。", photo: "a" },
+    { time: "13:30", label: "乾杯・自己紹介", lead: "何を話すかは、<br>決まっています。",
       body: "スタッフが進行につき、自己紹介の順番や会話のきっかけを用意します。食事とドリンクが出るので、手持ち無沙汰になりません。",
-      note: "「何を話せばいいか分からない」で黙る時間を作りません。",
-      sky: ["#5b9fd0", "#aecee2", "#eaefee"], sea: "#316a8f", land: "#85a9c0", sun: [45, 28] },
-    { time: "14:00", label: "席替え", title: "合わない人と、3時間ではない。",
+      note: "「何を話せばいいか分からない」で黙る時間を、作りません。", photo: null },
+    { time: "14:00", label: "席替え", lead: "合わない人と、<br>3時間ではない。",
       body: "時間ごとに席を移動します。ひとつの席に固定されないので、いろいろな方と話せます。",
-      note: "合わなかった席に、座り続けなくて大丈夫です。",
-      sky: ["#5d9bcb", "#b5cde0", "#f1eee6"], sea: "#356a8d", land: "#7fa0b8", sun: [54, 33] },
-    { time: "15:00", label: "フリータイム", title: "もう一度話したい人のところへ。",
+      note: "合わなかった席に、座り続けなくて大丈夫です。", photo: null },
+    { time: "15:00", label: "フリータイム", lead: "もう一度話したい<br>人のところへ。",
       body: "席が決まっていない時間です。気になった方と、もう一度話せます。",
-      note: "動きづらいときは、スタッフが間に入ります。",
-      sky: ["#5f94c6", "#bdc9dc", "#f7e8cf"], sea: "#39688c", land: "#7e9ab0", sun: [63, 38] },
-    { time: "15:45", label: "カード記入", title: "断るのに、言葉はいりません。",
+      note: "動きづらいときは、スタッフが間に入ります。", photo: "b" },
+    { time: "15:45", label: "カード記入", lead: "断るのに、<br>言葉はいりません。",
       body: "気になった方をカードに書きます。連絡先の交換は強制ではありません。気が合った方とだけ、自然に交換できます。",
-      note: "書かない、という選択もできます。",
-      sky: ["#5a84bb", "#c4bcd2", "#fdd9a8"], sea: "#3d5f85", land: "#6d82a0", sun: [71, 43] },
-    { time: "16:00", label: "終了", title: "まだ明るいうちに、解散。",
+      note: "書かない、という選択もできます。", photo: null },
+    { time: "16:00", label: "終了", lead: "まだ明るいうちに、<br>解散。",
       body: "日曜の16時。暗くなる前に、駅までの道を帰れます。",
-      note: "夜に始まる会ではありません。",
-      sky: ["#4d6fa8", "#c0aec4", "#ffc98a"], sea: "#3a5278", land: "#5c6f90", sun: [78, 47] }
+      note: "夜に始まる会では、ありません。", photo: null }
   ];
 
-  var HORIZON = 52; // 画面の上から何％を水平線にするか
+  // 背景は時間とともに寒色から暖色へ。空の絵ではなく、紙の色として沈ませる
+  var BG = [
+    ["#16202b", "#0d1319"],
+    ["#172029", "#0d1217"],
+    ["#1a2026", "#0e1215"],
+    ["#1e2024", "#100f11"],
+    ["#241f1f", "#120e0d"],
+    ["#4a2f22", "#2a1811"],
+    ["#f6ece0", "#e9d6bd"]
+  ];
+  /* 0=白い文字（暗い画面）／1=黒い文字（明るい画面） */
+  var INK = [0, 0, 0, 0, 0, 0, 1];
 
-  function rgb(hex) {
-    return [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); });
-  }
+  function smooth(x) { return x * x * (3 - 2 * x); }
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
   function mix(a, b, k) {
     var A = rgb(a), B = rgb(b);
     return "rgb(" + A.map(function (v, i) { return Math.round(v + (B[i] - v) * k); }).join(",") + ")";
   }
-  /** mix と同じだが #rrggbb のまま返す（混ぜた色をもう一度混ぜるのに使う） */
-  function mix3(a, b, k) {
-    var A = rgb(a), B = rgb(b);
-    return "#" + A.map(function (v, i) {
-      return ("0" + Math.round(v + (B[i] - v) * k).toString(16)).slice(-2);
-    }).join("");
-  }
 
   var wrap = document.getElementById("wrap");
-  var sky = document.getElementById("sky");
-  var sun = document.getElementById("sun");
-  var sea = document.getElementById("sea");
-  var beam = document.getElementById("beam");
-  var stage = document.getElementById("stage");
+  var root = document.documentElement;
+  var bg = document.getElementById("bg");
+  var scrim = document.getElementById("scrim");
+  var phA = document.getElementById("ph-a");
+  var phB = document.getElementById("ph-b");
+  var tempnote = document.getElementById("tempnote");
+  var fill = document.getElementById("fill");
+  var knob = document.getElementById("knob");
+  var track = document.getElementById("track");
   var intro = document.getElementById("intro");
-  var rail = document.getElementById("rail");
-  var card = document.getElementById("card");
-  var elTime = card.querySelector(".time");
-  var elLabel = card.querySelector(".label");
-  var elTitle = card.querySelector("h3");
-  var elBody = card.querySelector(".body");
-  var elNote = card.querySelector(".note");
+  var stop = document.getElementById("stop");
+  var elClock = stop.querySelector(".clock");
+  var elLabel = stop.querySelector(".label");
+  var elLead = stop.querySelector(".lead");
+  var elBody = stop.querySelector(".body");
+  var elNote = stop.querySelector(".note");
 
-  // 時刻が進みきるのは「立ち寄り先の数-1」画面ぶん。そのあと1画面は 16:00 のまま留まる
   wrap.style.height = (STOPS.length + 1) * 100 + "vh";
 
-  // 目盛りを作る
-  STOPS.forEach(function (s) {
-    var row = document.createElement("div");
-    row.className = "row";
-    row.innerHTML = '<span class="dot"></span><span class="t"></span>';
-    row.querySelector(".t").textContent = s.time;
-    rail.appendChild(row);
+  // スクラバーの目盛り
+  STOPS.forEach(function (s, n) {
+    var i = document.createElement("i");
+    i.style.left = (n / (STOPS.length - 1)) * 100 + "%";
+    track.appendChild(i);
   });
-  var rows = rail.querySelectorAll(".row");
 
   var shown = -1;
   var raf = 0;
@@ -294,51 +292,49 @@
 
     var i = Math.min(Math.floor(t), STOPS.length - 2);
     var k = t - i;
-    var a = STOPS[i], b = STOPS[i + 1];
-    var num = function (x, y) { return x + (y - x) * k; };
+    // 最後の 15:45→16:00 だけは、途中で止めると「濁った茶色＋灰色の文字」になるので、
+    // 終わりぎわに一気に明るくする（それ以外の区間はそのまま等速）
+    var last = i === STOPS.length - 2;
+    var e = last ? smooth(Math.min(Math.max((k - 0.6) / 0.4, 0), 1)) : k;
 
-    sky.style.background = "linear-gradient(to bottom, " +
-      mix(a.sky[0], b.sky[0], k) + " 0%, " +
-      mix(a.sky[1], b.sky[1], k) + " 42%, " +
-      mix(a.sky[2], b.sky[2], k) + " " + HORIZON + "%)";
+    bg.style.background = "linear-gradient(170deg, " +
+      mix(BG[i][0], BG[i + 1][0], e) + ", " + mix(BG[i][1], BG[i + 1][1], e) + ")";
 
-    // 海は水平線側を明るく、手前を少し濃くする
-    sea.style.background = "linear-gradient(to bottom, " +
-      mix(a.sea, b.sea, k) + ", " +
-      mix(mix3(a.sea, b.sea, k), "#13304d", .26) + ")";
+    // 明るい画面に近づくほど、文字を黒へ寄せて影を薄くする
+    var ink = INK[i] + (INK[i + 1] - INK[i]) * e;
+    root.style.setProperty("--fg", mix("#f4f1ec", "#1c1917", ink));
+    root.style.setProperty("--fg-on", mix("#14110f", "#f6ece0", ink));
+    scrim.style.opacity = String(1 - ink);
 
-    stage.style.setProperty("--land", mix(a.land, b.land, k));
+    fill.style.width = p * 100 + "%";
+    knob.style.left = p * 100 + "%";
 
-    var sx = num(a.sun[0], b.sun[0]);
-    sun.style.left = sx + "%";
-    sun.style.top = num(a.sun[1], b.sun[1]) + "%";
-    beam.style.left = sx + "%";
-
-    intro.style.opacity = t < 0.3 ? 1 : 0;
+    // 冒頭の見出しと、各場面の本文を入れ替える
+    var opening = t < 0.22;
+    intro.style.opacity = opening ? 1 : 0;
+    stop.style.opacity = opening ? 0 : 1;
 
     var n = Math.round(t);
     if (n !== shown) {
       shown = n;
       var s = STOPS[n];
-      elTime.textContent = s.time;
+      elClock.textContent = s.time;
       elLabel.textContent = s.label;
-      elTitle.textContent = s.title;
+      elLead.innerHTML = s.lead;
       elBody.textContent = s.body;
       elNote.textContent = s.note;
-      card.classList.toggle("last", n === STOPS.length - 1);
-      card.classList.remove("tapped");
-      // カードを出し直す（アニメーションをやり直す）
-      card.style.animation = "none";
-      void card.offsetWidth;
-      card.style.animation = "";
-      for (var m = 0; m < rows.length; m++) rows[m].classList.toggle("on", m === n);
+      stop.classList.toggle("last", n === STOPS.length - 1);
+      stop.classList.remove("tapped");
+      phA.classList.toggle("on", s.photo === "a");
+      phB.classList.toggle("on", s.photo === "b");
+      tempnote.classList.toggle("on", !!s.photo);
     }
   }
 
   function onScroll() { if (!raf) raf = requestAnimationFrame(draw); }
 
-  card.querySelector(".cta").addEventListener("click", function () {
-    card.classList.add("tapped");
+  stop.querySelector(".cta").addEventListener("click", function () {
+    stop.classList.add("tapped");
   });
 
   window.addEventListener("scroll", onScroll, { passive: true });
