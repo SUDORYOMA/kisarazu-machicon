@@ -3,6 +3,7 @@ import { events, pastEvents, pastTotals } from "@/mocks/events";
 import IdCheckNotice from "@/components/IdCheckNotice";
 import SponsorsSection from "@/components/SponsorsSection";
 import { INSTAGRAM_URL, CTA_SHORT, CTA_APPLY_ICON, CTA_APPLY_BG } from "@/lib/alert";
+import SectionHead from "@/components/SectionHead";
 
 interface EventsSectionProps {
   /** 申込フォームを開く。押したイベントを最初から選んだ状態にする */
@@ -17,29 +18,26 @@ export default function EventsSection({ onApply }: EventsSectionProps) {
       {/* ===== 募集中イベント ===== */}
       <section id="events" className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-            <div>
-              <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Events</p>
-              <h2 className="font-serif text-3xl md:text-4xl font-black text-gray-900">
-                募集中のイベント
-              </h2>
-            </div>
-            <div className="flex items-center gap-2 text-rose-700 bg-rose-50 px-4 py-2 rounded-full">
-              <i className="ri-alarm-warning-line" />
-              <span className="text-base font-medium">人気日程はすぐ埋まります</span>
-            </div>
-          </div>
+          <SectionHead
+            kicker="開催予定"
+            title="募集中のイベント"
+            aside={
+              <span className="inline-flex items-center gap-2 text-rose-700 bg-rose-50 px-4 py-2 rounded-full text-sm font-bold">
+                <i className="ri-alarm-warning-line" />
+                人気日程はすぐ埋まります
+              </span>
+            }
+          />
 
           {/* Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {events.map((event) => (
               <div
                 key={event.id}
-                className="border border-gray-200 rounded-2xl overflow-hidden hover:border-rose-200 transition-all duration-300"
+                className="card overflow-hidden"
               >
                 {/* Date bar */}
-                <div className="bg-gray-900 px-4 py-3 flex items-center justify-between gap-2">
+                <div className="bg-ink px-4 py-3 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className="text-center">
                       <p className="text-white font-black text-xl leading-none whitespace-nowrap">{event.date}</p>
@@ -56,7 +54,7 @@ export default function EventsSection({ onApply }: EventsSectionProps) {
 
                 {/* Body */}
                 <div className="p-5">
-                  <h3 className="text-lg font-black text-gray-900 mb-1">{event.title}</h3>
+                  <h3 className="text-lg font-black text-ink mb-1">{event.title}</h3>
 
                   {/* Venue + map toggle */}
                   <div className="mb-4">
@@ -235,61 +233,59 @@ export default function EventsSection({ onApply }: EventsSectionProps) {
       {/* ===== 過去開催実績 ===== */}
       <section id="past-events" className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="mb-10">
-            <p className="text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">Track Record</p>
-            <h2 className="font-serif text-3xl md:text-4xl font-black text-gray-900">
-              過去の開催実績
-            </h2>
-            <p className="text-gray-500 mt-3 text-base">これまでに開催したイベントの記録です。</p>
-          </div>
+          <SectionHead
+            kicker="これまでの開催"
+            title="過去の開催実績"
+            lead="これまでに開催したイベントの記録です。"
+          />
 
           {/* Summary stats */}
           <div className="grid grid-cols-3 gap-4 mb-10">
-            <div className="bg-white rounded-2xl p-4 md:p-5 text-center border border-gray-100">
-              <p className="text-3xl md:text-4xl font-black text-rose-600 mb-1">{pastTotals.count}</p>
-              <p className="text-sm text-gray-500 font-medium">開催回数</p>
-            </div>
-            <div className="bg-white rounded-2xl p-4 md:p-5 text-center border border-gray-100">
-              <p className="text-3xl md:text-4xl font-black text-rose-600 mb-1">{pastTotals.participants}</p>
-              <p className="text-sm text-gray-500 font-medium">累計参加者数</p>
-            </div>
-            <div className="bg-white rounded-2xl p-4 md:p-5 text-center border border-gray-100">
-              <p className="text-3xl md:text-4xl font-black text-rose-600 mb-1">{pastTotals.couples}</p>
-              <p className="text-sm text-gray-500 font-medium">累計カップル誕生</p>
-            </div>
+            {[
+              { label: "開催回数", value: pastTotals.count },
+              { label: "累計参加者", value: pastTotals.participants },
+              { label: "カップル", value: pastTotals.couples },
+            ].map((s) => (
+              <div key={s.label} className="card p-4 md:p-5 text-center">
+                <p className="font-serif font-black text-rose-600 text-[34px] md:text-[42px] leading-none mb-2">
+                  {s.value}
+                </p>
+                <p className="text-[12px] text-ink-mute whitespace-nowrap">{s.label}</p>
+              </div>
+            ))}
           </div>
 
           {/* Past event list */}
           <div className="space-y-4">
             {pastEvents.map((past) => (
-              <div key={past.id} className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col md:flex-row md:items-center gap-4">
+              <div key={past.id} className="card p-5 flex flex-col md:flex-row md:items-center gap-4">
                 {/* Date + title */}
                 <div className="flex-shrink-0 md:w-48">
-                  <p className="text-sm text-gray-500 mb-0.5">{past.date}</p>
-                  <p className="font-bold text-gray-900 text-base">{past.title}</p>
-                  <p className="text-sm text-gray-500 mt-0.5">{past.venue}</p>
+                  <p className="text-sm text-ink-mute mb-0.5">{past.date}</p>
+                  <p className="font-bold text-ink text-base">{past.title}</p>
+                  <p className="text-sm text-ink-mute mt-0.5">{past.venue}</p>
                 </div>
 
                 {/* Divider */}
-                <div className="hidden md:block w-px h-12 bg-gray-100 flex-shrink-0" />
+                <div className="hidden md:block w-px h-12 bg-stone-200 flex-shrink-0" />
 
                 {/* Stats */}
                 <div className="flex items-center gap-6 flex-shrink-0">
                   <div className="text-center">
-                    <p className="text-2xl font-black text-gray-800">{past.participants}<span className="text-base font-normal text-gray-500 ml-0.5">名</span></p>
-                    <p className="text-sm text-gray-500">参加者</p>
+                    <p className="font-serif text-2xl font-black text-ink">{past.participants}<span className="text-base font-sans font-normal text-ink-mute ml-0.5">名</span></p>
+                    <p className="text-sm text-ink-mute">参加者</p>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-black text-rose-600">{past.couples}<span className="text-base font-normal text-rose-600 ml-0.5">組</span></p>
-                    <p className="text-sm text-gray-500">カップル誕生</p>
+                    <p className="font-serif text-2xl font-black text-rose-600">{past.couples}<span className="text-base font-sans font-normal text-rose-600 ml-0.5">組</span></p>
+                    <p className="text-sm text-ink-mute">カップル誕生</p>
                   </div>
                 </div>
 
                 {/* Divider */}
-                <div className="hidden md:block w-px h-12 bg-gray-100 flex-shrink-0" />
+                <div className="hidden md:block w-px h-12 bg-stone-200 flex-shrink-0" />
 
                 {/* Comment */}
-                <p className="text-base text-gray-600 flex-1 leading-relaxed">
+                <p className="text-[15px] text-ink-mute flex-1 leading-[1.9]">
                   <i className="ri-double-quotes-l text-rose-200 mr-1" />
                   {past.comment}
                 </p>

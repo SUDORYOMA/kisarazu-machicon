@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { instagramPosts } from "@/mocks/instagram";
+import SectionHead from "@/components/SectionHead";
 
 export default function InstagramSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -61,33 +62,23 @@ export default function InstagramSection() {
   return (
     <section id="instagram" className="py-20 md:py-28 bg-paper">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center gap-2 text-rose-600 font-semibold text-base mb-2 tracking-widest uppercase">
-            <i className="ri-instagram-line text-lg" />
-            Instagram
-          </div>
-          <h2
-            className="text-3xl md:text-4xl font-black text-gray-900 mb-3"
-
-          >
-            イベントの雰囲気
-          </h2>
-          <p className="text-gray-500 text-base">
-            過去の開催の様子をお届けします。
-          </p>
-        </div>
+        <SectionHead
+          kicker="当日の様子"
+          title="イベントの雰囲気"
+          lead="過去の開催の様子をお届けします。"
+          className="mb-10 md:mb-12"
+        />
 
         {/* Account badge */}
         <div className="flex items-center justify-center gap-3 mb-8">
           <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-yellow-400 via-rose-500 to-purple-600 p-0.5">
             <div className="w-full h-full rounded-full bg-white flex items-center justify-center overflow-hidden">
-              <i className="ri-instagram-line text-gray-900 text-xl" />
+              <i className="ri-instagram-line text-ink text-xl" />
             </div>
           </div>
           <div>
-            <p className="font-bold text-gray-900 text-base">@kazusacon</p>
-            <p className="text-sm text-gray-500">木更津街コン 公式</p>
+            <p className="font-bold text-ink text-base">@kazusacon</p>
+            <p className="text-sm text-ink-mute">木更津街コン 公式</p>
           </div>
         </div>
 

@@ -4,6 +4,8 @@ interface SectionHeadProps {
   title: React.ReactNode;
   /** 見出しの下の説明。無ければ省略 */
   lead?: string;
+  /** 説明のさらに下に添える要素（注意書きや一覧リンクなど） */
+  aside?: React.ReactNode;
   className?: string;
 }
 
@@ -12,7 +14,13 @@ interface SectionHeadProps {
  * もとは節ごとに "Empathy" "Features" のような英単語＋明朝の見出しをその場で書いていて、
  * 字の大きさも余白もばらばらだった。ここに集約して、全セクションで同じ形にする。
  */
-export default function SectionHead({ kicker, title, lead, className = "" }: SectionHeadProps) {
+export default function SectionHead({
+  kicker,
+  title,
+  lead,
+  aside,
+  className = "",
+}: SectionHeadProps) {
   return (
     <div className={`text-center mb-12 md:mb-16 ${className}`}>
       <p className="inline-flex items-center gap-3 mb-4 text-[11px] md:text-xs font-bold tracking-[0.22em] text-rose-600">
@@ -26,6 +34,7 @@ export default function SectionHead({ kicker, title, lead, className = "" }: Sec
           {lead}
         </p>
       )}
+      {aside && <div className="mt-7">{aside}</div>}
     </div>
   );
 }
