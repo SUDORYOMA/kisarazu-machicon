@@ -77,6 +77,13 @@ write("privacy", pageHtml({
   path: "/privacy",
 }));
 
+// /preview（試作の確認用。検索には出さない。採用が決まったら消す）
+write("preview", pageHtml({
+  title: "試作：当日の3時間｜木更津街コン",
+  description: "試作ページです。",
+  path: "/preview",
+}).replace("</head>", '  <meta name="robots" content="noindex,nofollow">\n  </head>'));
+
 // /blog/<slug>
 for (const p of posts) {
   write(`blog/${p.slug}`, pageHtml({
